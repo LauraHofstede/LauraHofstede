@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NomNom | Laura Hofstede</title>
+
+<link rel="stylesheet" href="style/style.css">
+<link rel="stylesheet" href="style/case.css">
+
+</head>
+
+<body>
+  <!-- hamburgerknop, menu en footer komen uit script/layout.js -->
+
+  <!-- ==========================================================
+       CASE: NomNom
+       - Titel, kopjes, hero, overview en duo komen uit script/cases.js (blok "nomnom").
+       - Afbeeldingen staan in img/case/nomnom/ — nu nog placeholders:
+         vervang ze door je eigen beelden met DEZELFDE bestandsnaam (webp, max 250 KB),
+         of pas het pad hieronder / in cases.js aan.
+       - Alle teksten "Nog invullen" zijn placeholders.
+       ========================================================== -->
+
+  <div class="page">
+    <main>
+        <!-- wordt ingevuld door script/case-header.js met de gegevens uit script/cases.js -->
+        <section class="case-header" data-case-header>
+            <h1 class="case-header__title">NomNom</h1>
+        </section>
+
+        <!-- ===== PROBLEM + SOLUTION =====
+             template "case-ps": twee blokken naast elkaar, links grijs (probleem), rechts zwart (oplossing) -->
+        <section class="case-ps">
+            <div class="case-ps__item">
+                <h2 class="case-grid__label">Problem</h2>
+                <p>Goedkoop boodschappen doen kost veel uitzoekwerk. Elke supermarkt heeft eigen acties en folders, en door verschillende verpakkingen zijn prijzen lastig te vergelijken. Daarbovenop komt elke dag dezelfde vraag terug: wat eten we vanavond? Het antwoord hangt af van wat er nog in de koelkast ligt, en dat staat nergens.</p>
+            </div>
+            <div class="case-ps__item case-ps__item--dark">
+                <h2 class="case-grid__label">Solution</h2>
+                <p>NomNom brengt alles rond eten samen in één app. Je plant je maaltijden voor de week en NomNom maakt daar vanzelf een boodschappenlijst van, met alleen wat je nog niet in huis hebt. Per product zie je bij welke supermarkt je het goedkoopst uit bent: Albert Heijn, Jumbo, Lidl, Hoogvliet of Aldi. Wat begon als een app voor mezelf en mijn familie, kan nu iedereen gebruiken: met een eigen account, of samen met huisgenoten in één gedeeld huishouden.</p>
+            </div>
+        </section>
+
+         <!-- ===== STIJL =====
+             template "case-split": afbeelding links, tekst rechts -->
+        <section class="case-split">
+            <div class="case-image">
+                <img src="img/case/nomnom/style.webp" alt="Stijl van NomNom: kleuren, letters en grote cijfers">
+            </div>
+            <div class="case-split__text">
+                <h2 class="case-grid__label">Stijl</h2>
+                <p>NomNom moest modern en speels zijn, en niet lijken op een folder vol schreeuwende prijzen. De basis is rustig: gebroken wit met donkerbruine letters. Daarop liggen grote vlakken in oranje, roze, bosgroen en limoengroen, met grote cijfers.</p>
+            </div>
+        </section>
+
+        <!-- ===== structuur ===== -->
+        <section class="case-image">
+            <h2 class="case-grid__label">Structuur</h2>
+            <img src="img/case/nomnom/structuur.webp" alt="Flow van NomNom">
+        </section>
+
+        <!-- ===== recepten ===== -->
+        <section class="case-image">
+            <h2 class="case-grid__label">Recepten toevoegen</h2>
+            <img src="img/case/nomnom/recept.webp" alt="Recept toevoegen in NomNom">
+        </section>
+
+        <!-- template "case-detail": label links, genummerde stappen rechts. Stap erbij? Kopieer een <li>. -->
+        <section class="case-detail">
+            <div class="case-detail__intro">
+                <h2 class="case-grid__label">Van recept tot boodschappen</h2>
+            </div>
+
+            <ol class="case-detail__list">
+                <li>Je plakt de link van een recept. NomNom haalt de ingrediënten en de bereiding op.</li>
+                <li>Je zet het recept in je agenda, voor vandaag, morgen of een andere dag.</li>
+                <li>NomNom kijkt in je koelkast en zet alleen op je lijst wat nog ontbreekt.</li>
+                <li>Op je lijst zie je per winkel wat je daar haalt, en wat het kost om naar minder winkels te gaan.</li>
+                <li>Na het eten maak je een foto. Zo groeit je agenda uit tot een kalender vol borden.</li>
+            </ol>
+        </section>
+
+
+        <section class="case-image">
+            <h2 class="case-grid__label">Maaltijden</h2>
+            <img src="img/case/nomnom/maaltijden.webp" alt="Maaltijden toevoegen">
+        </section>
+        <!-- case-image--full: afbeelding wordt nooit bijgesneden, altijd helemaal zichtbaar -->
+        <section class="case-image case-image--full">
+            <img src="img/case/nomnom/comp.webp" alt="Componenten">
+        </section>
+
+        <!-- ===== MAALTIJDEN =====
+             template "case-text--feature": grote titel bovenaan, tekst in twee kolommen eronder -->
+        <section class="case-text case-text--feature">
+            <div class="case-text__box">
+                <h3 class="case-text__title">Wat eten we vanavond?</h3>
+                <div class="case-text__cols">
+                    <p>Elke dag dezelfde vraag. NomNom kijkt wat je al in huis hebt en laat recepten zien waarvoor je de meeste ingrediënten al hebt. Bij elk recept zie je meteen wat het ongeveer kost en wat je nog mist. Je kiest een dag, en wat ontbreekt komt vanzelf op je boodschappenlijst.</p>
+                    <p>Na het eten maak je een foto van je bord. Zo groeit je agenda uit tot een kalender vol maaltijden, waarin je terugziet wat je het vaakst op tafel zet.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="case-image">
+            <img src="img/case/nomnom/lijstjes.webp" alt="Producten">
+        </section>
+
+
+        <!-- ===== DE TECHNIEK =====
+             template "case-tech": zwart blok met grote cijfers + punten in een raster.
+             Cijfer erbij/eraf? Kopieer of verwijder een <li> in case-tech__stats.
+             Punt erbij/eraf? Kopieer of verwijder een <li> in case-tech__grid. -->
+        <section class="case-tech">
+            <h2 class="case-grid__label">De techniek</h2>
+            <!-- intro + cijfers samen: de intro wordt precies zo breed als de rij cijfers -->
+            <div class="case-tech__top">
+            <p class="case-tech__intro">NomNom is klein en zuinig gebouwd, zodat het binnen gratis pakketten past.</p>
+
+            <ul class="case-tech__stats">
+                <li><span class="case-tech__num">5</span> supermarkten</li>
+                <li><span class="case-tech__num">672</span> acties op 24 december 2026</li>
+                <li><span class="case-tech__num">62.000+</span> gewone prijzen</li>
+                <li><span class="case-tech__num">0</span> advertenties of volgcookies</li>
+            </ul>
+            </div>
+
+            <ul class="case-tech__grid">
+                <li>
+                    <h3>Prijzen</h3>
+                    <p>NomNom haalt de acties van vijf supermarkten op. Daarnaast kent de app ruim 62.000 gewone prijzen van vier winkels.</p>
+                </li>
+                <li>
+                    <h3>Eerlijk vergelijken</h3>
+                    <p>De app rekent met de prijs per kilo, liter of stuk. Prijzen die verouderd kunnen zijn, tellen niet mee voor de goedkoopste winkel.</p>
+                </li>
+                <li>
+                    <h3>Privacy</h3>
+                    <p>Een naam en wachtwoord zijn genoeg, een e-mailadres is niet nodig. Je dieet is alleen voor jou zichtbaar, ook als je een huishouden deelt.</p>
+                </li>
+                <li>
+                    <h3>Online</h3>
+                    <p>De code is voorbereid op Vercel, met Supabase als database en GitHub om elke ochtend de acties op te halen.</p>
+                </li>
+                <li>
+                    <h3>App</h3>
+                    <p>Gemaakt met .NET 10 en gewone webtechniek, zonder extra softwarepakketten. Je opent hem in de browser of zet hem op je beginscherm.</p>
+                </li>
+            </ul>
+        </section>
+    </main>
+  </div>
+
+<script src="script/layout.js"></script>
+<script src="script/cases.js"></script>
+<script src="script/case-header.js"></script>
+<script src="script/case-captions.js"></script>
+<script src="script/case-video.js"></script>
+<script src="script/case-more.js"></script>
+<script src="script/case-progress.js"></script>
+<script src="script/script.js"></script>
+
+</body>
+</html>

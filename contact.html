@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Laura Hofstede</title>
+
+<link rel="stylesheet" href="style/style.css">
+<link rel="stylesheet" href="style/contact.css">
+</head>
+
+<body>
+  <!-- hamburgerknop, menu en footer komen uit script/layout.js -->
+
+  <!-- eigen cursor (zelfde als homepage), tekst komt uit data-cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="5" y1="19" x2="19" y2="5"></line>
+      <polyline points="8 5 19 5 19 16"></polyline>
+    </svg>
+    <span></span>
+  </div>
+
+  <div class="page">
+    <main class="contact">
+
+      <!-- ===== HERO: titel, intro, e-mail + foto ===== -->
+      <section class="contact-hero">
+        <div class="contact-hero__text">
+          <h1 class="contact-title">Let's talk!</h1>
+          <p class="contact-intro">Op zoek naar een stagiair of heb je een leuk project? Stuur me een berichtje, ik reageer zo snel mogelijk.</p>
+
+          <!-- e-mail: hover = eigen cursor "Mail me!", klik = nieuwe mail -->
+          <a class="contact-mail" href="mailto:l.laurahofstede@gmail.com" data-cursor="Mail me!">l.laurahofstede@gmail.com</a>
+        </div>
+
+        <!-- foto: vervang src door een andere foto als je wilt -->
+        <figure class="contact-hero__photo">
+          <img src="img/about/zoomblur.webp" alt="Laura aan zee">
+        </figure>
+      </section>
+
+      <!-- ===== LINKS: rijen met lijntjes, pijl draait bij hover ===== -->
+      <section class="contact-links">
+        <ul>
+          <li>
+            <a class="contact-row" href="https://www.linkedin.com/in/laura-hofstede-76ab05325" target="_blank" rel="noopener">
+              <span class="contact-row__label">LinkedIn</span>
+              <span class="contact-row__value">Ervaring en connecten</span>
+              <span class="contact-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-row" href="https://github.com/LauraHofstede" target="_blank" rel="noopener">
+              <span class="contact-row__label">Github</span>
+              <span class="contact-row__value">Codeerprojecten</span>
+              <span class="contact-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-row" href="https://www.behance.net/laurahofstede/projects" target="_blank" rel="noopener">
+              <span class="contact-row__label">Behance</span>
+              <span class="contact-row__value">Ontwerpen en visueel werk</span>
+              <span class="contact-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===== STAGE: zelfde boodschap als op de about-pagina ===== -->
+      <section class="contact-stage">
+        <div class="contact-stage__box">
+          <h2 class="contact-stage__title">Ik zoek een stage!</h2>
+          <p class="contact-stage__sub">UX/UI stage van begin feb tot .. in 2027</p>
+          <p class="contact-stage__text">Ben je op zoek naar een stagiair die websites ontwerpt én bouwt? Ik denk graag mee over nieuwe concepten en kom graag kennismaken.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+<script src="script/layout.js"></script>
+<script src="script/script.js"></script>
+</body>
+</html>

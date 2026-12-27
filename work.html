@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work | Laura Hofstede</title>
+
+<link rel="stylesheet" href="style/style.css">
+<link rel="stylesheet" href="style/work.css">
+</head>
+
+<!-- data-no-site-logo: deze pagina heeft het logo al links in beeld -->
+<body data-no-site-logo>
+  <!-- hamburgerknop, menu en footer komen uit script/layout.js -->
+
+  <!-- eigen cursor (zelfde als homepage), tekst komt uit data-cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="5" y1="19" x2="19" y2="5"></line>
+      <polyline points="8 5 19 5 19 16"></polyline>
+    </svg>
+    <span></span>
+  </div>
+
+  <div class="page">
+    <main class="work">
+
+      <!-- links: blijft in beeld tijdens het scrollen -->
+      <aside class="work-side">
+        <a class="work-logo" href="index.html" aria-label="Naar de homepage">
+          <img src="img/brand.svg" alt="Laura">
+        </a>
+
+        <!-- filters + projecten: één blok, verticaal in het midden -->
+        <div class="work-nav">
+          <div class="work-filters">
+            <p class="work-label">Filters</p>
+            <!-- knoppen komen uit script/work.js -->
+            <div class="work-filter-list" id="workFilters" role="group" aria-label="Filter projecten"></div>
+          </div>
+
+          <div class="work-projects-nav">
+            <h2 class="work-label">Projecten</h2>
+            <!-- projectenlijst komt uit script/work.js (gegevens uit script/cases.js) -->
+            <ol class="work-list" id="workList"></ol>
+          </div>
+        </div>
+      </aside>
+
+      <!-- rechts: de projecten onder elkaar -->
+      <div class="work-projects" id="workProjects"></div>
+
+    </main>
+  </div>
+
+<script src="script/layout.js"></script>
+<script src="script/cases.js"></script>
+<script src="script/work.js"></script>
+<script src="script/script.js"></script>
+</body>
+</html>

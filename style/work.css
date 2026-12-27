@@ -1,0 +1,272 @@
+/* -------------------------------- */
+/*            WORK-PAGINA           */
+/* -------------------------------- */
+/* Gebruikt alleen de variabelen uit :root in style.css */
+
+.work {
+  /* tempo van de scroll-overgangen: hier aanpassen */
+  --work-duration: 0.4s;
+  --work-ease: cubic-bezier(0.45, 0, 0.2, 1);   /* rustig in, rustig uit */
+  --hover-delay: .4s;                          /* wachttijd voordat het hover-effect start */
+
+  display: grid;
+  grid-template-columns: minmax(18rem, 30%) 1fr;
+  gap: var(--spacing-m);
+  padding: 0 var(--space-side);
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+
+
+/* ---------- links: logo, filters, lijst ---------- */
+.work-side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding-top: var(--spacing-m);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-l);
+}
+
+.work-logo img {
+  display: block;
+  width: min(100%, 20rem);
+  height: auto;
+}
+
+/* blok met filters + projecten: rond het midden van het scherm.
+   De bovenkant staat vast (niet gecentreerd), zodat de filters niet verspringen
+   als de actieve titel groter wordt: het blok groeit alleen naar beneden.
+   Hoger of lager zetten? Pas de 10rem aan (groter = hoger). */
+.work-nav {
+  position: absolute;
+  top: max(9rem, 50% - 10rem);       /* nooit over het logo heen */
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-l);
+}
+
+/* kleine kopjes: "FILTERS" en "PROJECTEN" */
+.work-label {
+  margin: 0 0 var(--spacing-xs);
+  font-family: var(--ff-text);
+  font-size: var(--fs-xs);
+  font-weight: normal;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.work-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+/* genummerde projectenlijst */
+.work-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--spacing-xs);
+
+  a {
+    font-family: var(--ff-text);
+    font-size: var(--fs-body);
+    line-height: var(--lh-snug);
+    transition: font-size var(--work-duration) var(--work-ease);
+  }
+  a:hover { text-decoration: underline; }
+
+  /* actief project: bold en groot */
+  li.is-active a {
+    font-family: var(--ff-titles);
+    font-variation-settings: var(--fv-titles);
+    font-size: var(--fs-footer-title);
+  }
+}
+
+
+
+/* ---------- rechts: projecten ---------- */
+.work-projects {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-s);                 /* ruimte tussen de cases */
+  container-type: inline-size;           /* 100cqi = breedte van deze kolom */
+  padding-bottom: var(--spacing-xl);     /* linkerkolom blijft staan tot na het laatste project */
+}
+
+/* eerste en laatste project kunnen precies in het midden van het scherm staan:
+   halve schermhoogte min de halve hoogte van een groot project (16:9) */
+.work-project:first-child { margin-top:    calc(50svh - 100cqi * 9 / 32); }
+.work-project:last-child  { margin-bottom: calc(50svh - 100cqi * 9 / 32); }
+
+.work-project {
+  position: relative;
+  cursor: none;                /* eigen cursor "Naar case" (script.js) */
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-grey);
+
+  /* niet-actief: smaller (en dus ook lager), zo blijft de ruimte ertussen klein */
+  width: 70%;
+  transition: width var(--work-duration) var(--work-ease);
+
+  /* hoofdafbeelding */
+  .work-base {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.6s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.work-project.is-active {
+  width: 100%;
+}
+
+
+
+/* ---------- hover-effect ---------- */
+/* kopie van de afbeelding die in het midden verschijnt */
+.work-hover {
+  position: absolute;
+  inset: 0;
+  z-index: 21;                 /* boven de hoofdafbeelding (img heeft z-index 20) */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-s);
+  pointer-events: none;
+
+  /* volgt de muis een beetje (zonder vertraging)
+     --mx / --my = muispositie (-1 tot 1), gezet door work.js op het project */
+  transform: translate(calc(var(--mx, 0) * 1.5rem), calc(var(--my, 0) * 1rem));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-project .work-dupe {
+  width: 55%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.35);
+
+  opacity: 0;
+  transform: translate(0, 1.5rem) scale(0.85);
+  transition:
+    opacity 0.4s ease,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  /* achtergrond: wazig, iets donkerder en iets ingezoomd */
+  .work-project:hover .work-base {
+    filter: blur(8px) brightness(0.8);
+    transform: scale(1.05);
+    transition-delay: var(--hover-delay);
+  }
+
+  /* kopie: komt omhoog en wordt groter */
+  .work-project:hover .work-dupe {
+    opacity: 1;
+    transform: none;
+    transition-delay: var(--hover-delay);
+  }
+}
+
+/* minder beweging als iemand dat in zijn systeem heeft aangezet */
+@media (prefers-reduced-motion: reduce) {
+  .work-base,
+  .work-project .work-dupe { transition: opacity 0.2s ease; }
+  .work-project:hover .work-base { transform: none; }
+  .work-hover { transform: none; }
+}
+
+
+/* tags linksboven op de afbeelding, alleen bij het actieve project */
+.work-tags {
+  position: absolute;
+  top: var(--spacing-s);
+  left: var(--spacing-s);
+  right: var(--spacing-s);
+  z-index: 22;                 /* boven de afbeelding én het hover-effect */
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+/* glazen pill: donker, half doorzichtig, met blur erachter → leesbaar op elke foto */
+.work-tags .pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35em 0.9em;
+  border-color: rgb(255 255 255 / 0.2);
+  background: rgb(17 17 17 / 0.55);      /* --color-black, half doorzichtig */
+  color: var(--color-white);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.12);
+  letter-spacing: 0.02em;
+
+  /* verschijnen: één voor één omhoog infaden */
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-project.is-active .work-tags .pill {
+  opacity: 1;
+  transform: none;
+}
+/* na elkaar: elke tag iets later */
+.work-project.is-active .work-tags .pill:nth-child(1) { transition-delay: 0.15s; }
+.work-project.is-active .work-tags .pill:nth-child(2) { transition-delay: 0.25s; }
+.work-project.is-active .work-tags .pill:nth-child(3) { transition-delay: 0.35s; }
+.work-project.is-active .work-tags .pill:nth-child(n+4) { transition-delay: 0.45s; }
+
+[hidden] { display: none !important; }
+
+
+
+/* ---------- mobiel: alles onder elkaar ---------- */
+@media (width < 800px) {
+  .work {
+    grid-template-columns: 1fr;
+  }
+  .work-side {
+    position: static;
+    height: auto;
+    padding-top: var(--spacing-xl);
+    gap: var(--spacing-m);
+  }
+  .work-nav {
+    position: static;
+    transform: none;
+    gap: var(--spacing-m);
+  }
+  .work-project:first-child { margin-top: 0; }
+  .work-project:last-child  { margin-bottom: var(--spacing-l); }
+  .work-project,
+  .work-project.is-active {
+    width: 100%;
+  }
+  .work-tags .pill { opacity: 1; transform: none; }
+}

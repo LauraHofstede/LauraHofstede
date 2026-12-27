@@ -1,0 +1,743 @@
+/* -------------------------------- */
+/*              FONTS               */
+/* -------------------------------- */
+/* sztos + Encode Sans via Adobe Fonts: hier geladen, dus op elke pagina */
+@import url("https://use.typekit.net/twp4xmv.css");
+
+
+
+
+/* -------------------------------- */
+/*            VARIABELEN            */
+/* -------------------------------- */
+:root {
+  /* ---------- KLEUREN ---------- */
+  --color-black: #111111;   /* alle zwart */
+  --color-grey:  #666666;   /* alle grijs */
+  --color-white: #ffffff;   /* alle wit */
+  --color-backdrop: rgb(255 255 255 / 0.4);   /* doorzichtig wit achter het menu */
+  --color-surface:  #eef1f4;                  /* lichtgrijze vlakken (case: grid-blokjes) */
+
+  /* ---------- FONTS ---------- */
+  --ff-titles: "sztos-variable", sans-serif;
+  --ff-text: "Encode Sans Semi Expanded", sans-serif;
+  --fv-titles: "wdth" 200, "wght" 800;   /* breedte + dikte van sztos-titels */
+
+  /* ---------- FONTSIZES: kopjes ---------- */
+  --fs-h1:       clamp(2.5rem, 6vw, 5rem);     /* titel case-pagina's */
+  --fs-display:  8vw;                          /* about: "Nice to meet you" */
+  --fs-services: clamp(3rem, 9vw, 8rem);       /* services-lijst */
+  --fs-h2:       4rem;                         /* standaard h2 */
+  --fs-h2-work:  clamp(2.5rem, 6vw, 5rem);     /* "Selected work" */
+  --fs-h3:       clamp(1.8rem, 3.5vw, 3rem);   /* about: kopjes "Wat kan ik" */
+
+  /* ---------- FONTSIZES: tekst ---------- */
+  --fs-intro:        2.5rem;                          /* introtekst homepage + about */
+  --fs-text-l:       clamp(1.3rem, 2vw, 1.75rem);   /* about: tekst bij "Wat kan ik" */
+  --fs-lead:         clamp(1.6rem, 2.8vw, 2.4rem);  /* case: overview-tekst */
+  --fs-statement:    clamp(1.8rem, min(4vw, 4.8svh), 4rem); /* about: postcards-tekst (meelezen), past ook op lage schermen */
+  --fs-footer-title: clamp(1.4rem, 3vw, 2.6rem);
+  --fs-footer-nav:   clamp(1.1rem, 2vw, 1.8rem);
+  --fs-cursor:       1.5rem;
+  --fs-body:         1.3rem;                        /* standaard p */
+  --fs-small:        clamp(1rem, 1.4vw, 1.3rem);    /* projectinfo */
+  --fs-xs:           1rem;                          /* footer-bottom */
+
+  /* ---------- REGELAFSTAND ---------- */
+  --lh-tight: 1;
+  --lh-snug:  1.1;
+
+  /* ---------- SPACING ---------- */
+  --space-side: 2rem;
+  --spacing-xs: .5rem;
+  --spacing-s: 1rem;
+  --spacing-m: 2rem;
+  --spacing-l: 4rem;
+  --spacing-xl: 6rem;
+  --spacing-xxl: 12rem;
+
+  /* ---------- MENU ---------- */
+  --menu-breedte: min(28rem, 90vw);      /* breedte van het zijpaneel */
+}
+/* mobiel */
+@media (width < 450px) {
+  :root {
+    --space-side: 1rem;
+  }
+}
+
+
+
+
+/* -------------------------------- */
+/*              BASIS               */
+/* -------------------------------- */
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+main {
+  position: relative;
+}
+
+/* iPhone-foto's met een HDR-laag (gain map) worden op een HDR-scherm
+ * (bv. een MacBook Pro) feller dan wit getoond en lijken overbelicht.
+ * Dit laat alle foto's en video's gewoon in normaal (SDR) bereik zien. */
+img,
+video {
+  dynamic-range-limit: standard;
+}
+
+
+
+
+/* -------------------------------- */
+/*            TYPOGRAFIE            */
+/* -------------------------------- */
+
+/* kopjes */
+h1, h2, h3, h4 {
+  font-family: var(--ff-titles);
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  text-align: center;
+}
+
+/* tekst */
+p {
+  font-family: var(--ff-text);
+  font-size: var(--fs-body);
+}
+
+
+
+
+/* -------------------------------- */
+/*         LINKS & KNOPPEN          */
+/* -------------------------------- */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background-color: transparent;
+  border: none;
+}
+
+
+
+
+/* -------------------------------- */
+/*       LOGO (niet op homepage)    */
+/* -------------------------------- */
+/* gemaakt door script/layout.js */
+
+/* lege ruimte op de plek waar het logo bovenaan staat */
+.site-logo-space {
+  height: calc(7vh + var(--spacing-s));
+}
+
+/* het logo zelf: vast bovenin beeld */
+.site-logo {
+  position: fixed;
+  top: var(--spacing-s);
+  left: 50%;
+  z-index: 80;                     /* boven de inhoud, onder het menu */
+  transform: translateX(-50%);
+  transition: transform 0.35s ease;
+  mix-blend-mode: difference;      /* zwart op licht, wit op donker */
+
+  img {
+    display: block;
+    height: 7vh;
+    width: auto;
+    filter: invert(1);             /* wit logo, zodat difference goed werkt */
+  }
+}
+
+/* weggeschoven bij naar beneden scrollen */
+.site-logo.is-hidden {
+  transform: translate(-50%, calc(-100% - var(--spacing-m)));
+}
+
+
+
+
+/* -------------------------------- */
+/*              PILLS               */
+/* -------------------------------- */
+/* afgeronde labels/knoppen, bijv. filters en tags (work-pagina) */
+.pill {
+  display: inline-block;
+  padding: 0.15em 0.8em;
+  border: 1px solid var(--color-black);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-black);
+  font-family: var(--ff-text);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-snug);
+}
+button.pill { cursor: pointer; }
+button.pill:hover { background: var(--color-black); color: var(--color-white); }
+.pill.is-active {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+
+
+
+/* -------------------------------- */
+/*              HEADER              */
+/* -------------------------------- */
+header {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: 100%;
+  height: 60px;
+  display: flex;
+  justify-content: right;
+  z-index: 100;
+  mix-blend-mode: difference;
+  pointer-events: none;   /* header is 100% breed: klikken gaan erdoor naar o.a. het logo */
+}
+header button {
+  pointer-events: auto;   /* hamburgerknop blijft wél klikbaar */
+}
+
+
+
+
+
+/* -------------------------------- */
+/*               HERO               */
+/* -------------------------------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+.hero video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* vult het hele scherm, zonder zwarte randen */
+  z-index: 0;
+  pointer-events: none;
+}
+
+
+
+
+
+
+
+
+/* -------------------------------- */
+/*           INTRO TEXT             */
+/* -------------------------------- */
+.text {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  text-align: center;
+  align-content: center;
+  height: 100vh;
+  
+  cursor: none;
+
+  p{width: 70vw; margin:auto;
+    font-size: var(--fs-intro);}
+}
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;   /* belangrijk: anders blokkeert hij klikken */
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-white);
+  font-family: var(--ff-text);
+  font-size: var(--fs-cursor);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s ease;
+  mix-blend-mode: difference;   /* zelfde als het logo: zwart op licht, wit op donker */
+}
+.cursor.active {
+  opacity: 1;
+}
+.cursor svg {
+  fill: none;
+  stroke: var(--color-white);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* -------------------------------- */
+/*           SERVICES               */
+/* -------------------------------- */
+.services {
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;  
+  /* nodig voor boven logo tonen op achtergrond */
+  background-color: var(--color-white);
+  position: relative;  
+  z-index: 20;        
+}
+.services_list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+ 
+}
+.services_list li {
+  position: relative;
+  text-align: center;
+  background: transparent;
+  color: var(--color-grey);
+  transition:
+    background-color 0.3s ease-in-out,
+    color 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+/* Hover: zwarte achtergrond, witte tekst */
+.services_list li:hover {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+/* FONTS AANPASSEN        FONTS AANPASSEN       FONTS AANPASSEN       FONTS AANPASSEN       FONTS AANPASSEN       FONTS AANPASSEN       FONTS AANPASSEN       FONTS AANPASSEN */
+.services_list li span {
+  display: inline-block;
+  padding: 0.1em 0;
+  font-family: var(--ff-titles);
+  
+  font-size: var(--fs-services);
+  line-height: var(--lh-snug);
+}
+
+
+
+/* Afbeelding: standaard verborgen */
+.services_list li img {
+  position: absolute;
+  top: 50%;
+  width: 22%;
+  max-width: 300px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transform: translateY(-50%) scale(0.85) rotate(0deg);
+  transition:
+    opacity 0.2s ease-in-out 0.2s,
+    transform 1s cubic-bezier(0.45, 0, 0.25, 1) 0.15s;
+}
+/* Afbeelding tonen bij hover */
+.services_list li:hover img { opacity: 1;}
+.services_list li:nth-child(1) img { right: 8%;}
+.services_list li:nth-child(2) img { left: 8%;}
+.services_list li:nth-child(3) img { right: 8%;}
+.services_list li:nth-child(1):hover img,
+.services_list li:nth-child(3):hover img { transform: translateY(-50%) scale(1) rotate(8deg); }
+.services_list li:nth-child(2):hover img { transform: translateY(-50%) scale(1) rotate(-8deg);}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* -------------------------------- */
+/*            SELECTED WORK         */
+/* -------------------------------- */
+
+.selected {
+  position: relative;
+  z-index: 20;
+  background: var(--color-white);
+  height: 400vh;               /* fallback, JS zet de echte hoogte */
+}
+.h-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.h-track {
+  --img-h: 80vh;
+  --img-w: 52vh;
+  --info-h: 11rem;
+
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0 calc(50vw - var(--img-w) / 2);
+  width: max-content;
+  will-change: transform;
+  position: relative;
+
+  li {
+    position: relative;
+    flex: 0 0 auto;
+    cursor: pointer;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+    img {
+      display: block;
+      height: var(--img-h);
+      width: auto;
+      object-fit: cover;
+    }
+  }
+}
+
+/* titel: links naast de eerste afbeelding, onderkant gelijk met de afbeelding */
+.h-track li.h-title {
+  position: absolute;
+  left: calc(50vw - var(--img-w) / 2 - 2rem);   /* = begin eerste afbeelding min de gap */
+  bottom: 0;
+  transform: translateX(-100%);
+  cursor: default;
+  pointer-events: none;
+
+  h2 {
+    margin: 0;
+    text-align: left;
+    font-size: var(--fs-h2-work);
+    font-weight: normal;
+    line-height: var(--lh-tight);
+    white-space: nowrap;
+    color: var(--color-black);
+  }
+}
+
+/* info: onder de afbeelding, verschijnt bij hover (alleen met muis) */
+.h-track li .info {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: var(--info-h);
+  padding-top: 1rem;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+/* link rond afbeelding + info (gemaakt door work-list.js) */
+.h-track li > a { display: block; }
+
+.h-track li .info h3 { margin: 0 0 .5rem; }
+.h-track li .info p  { margin: 0 0 .5rem; font-size: var(--fs-small); }
+
+@media (hover: hover) {
+  .h-track li:hover { transform: translateY(calc(-1 * var(--info-h))); }
+  .h-track li:hover .info { opacity: 1; transition-delay: 0.15s; }
+}
+
+
+@media (hover: none), (width < 700px) {
+  .h-sticky { align-items: center; }
+  .h-track {
+    --img-h: min(60svh, 110vw);
+    --img-w: calc(var(--img-h) * 0.8);
+    gap: 1rem;
+
+    li {
+      display: flex; flex-direction: column;
+    
+      img { aspect-ratio: 4 / 5; }
+      .info { position: static; height: auto; opacity: 1; padding-top: .75rem; }
+    
+      &.h-title {
+        top: auto;
+        bottom: 100%;
+        left: var(--space-side);   /* mobiel: titel boven de afbeeldingen, links */
+        transform: none;
+        margin-bottom: 1.5rem;
+      }
+    }
+  }
+  .h-track li:hover { transform: none; }
+}
+
+
+
+
+
+
+
+/* -------------------------------- */
+/*            ANIMATIONS            */
+/* -------------------------------- */
+
+/* Scroll-blur animation */
+@supports (animation-timeline: view()) {
+  .scroll-blur {
+    animation: scherpstellen linear both;
+    animation-timeline: view();    /* volgt de positie van het element in beeld */
+  }
+  @keyframes scherpstellen {
+    0%,  100% { filter: blur(14px); opacity: 0.25; }  /* in/uit beeld = wazig */
+    20%, 80%       { filter: blur(0);    opacity: 1;    }  /* midden = scherp */
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/* -------------------------------- */
+/*              LOGO BG             */
+/* -------------------------------- */
+.bg-svg {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  color: var(--color-white);
+  mix-blend-mode: difference;
+}
+.bg-svg svg {
+  width: min(60vw, 600px);
+  height: auto;
+  fill: currentColor;
+  transform-origin: center center;
+  transform: translateY(var(--logo-y, 0px)) scale(var(--logo-scale, 2.5));
+  will-change: transform;
+}
+img,
+.hs .pin {
+  position: relative;
+  z-index: 20;
+}
+
+
+
+
+
+
+
+
+
+/* -------------------------------- */
+/*              MENU                */
+/* -------------------------------- */
+
+/* MENU OPEN — alles hangt aan body.toonMenu */
+body.toonMenu .menu     { transform: translateX(0); }
+body.toonMenu .backdrop { opacity: 1; visibility: visible; }
+body.toonMenu .page     { transform: translateX(calc(-1 * var(--menu-breedte))); }
+ 
+/* SVG-kleur bij open menu */
+body.hoverMenu .bg-svg svg, body.toonMenu .bg-svg svg { fill: var(--color-white); }
+ 
+/* SCROLL LOCK als menu open is */
+body.toonMenu { overflow: hidden; }
+ 
+
+/* hamburgermenu */
+button.hamburger {
+  z-index:100;
+  appearance: none;
+  /* width: 2.5em; */
+  aspect-ratio: 1/1;
+
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  position:relative;
+}
+/* kruisje */
+button.hamburger span {
+  display: block;
+  width: 2.5rem;
+  height: 0.3rem;
+  background-color: var(--color-white);
+
+
+  transition: transform 0.25s ease, background-color 0.25s ease;
+  grid-row-start: 1;
+  grid-column-start: 1;
+}
+  /* lijntjes boven elkaar */
+  button.hamburger span:nth-of-type(1) { transform: translateY(-0.8rem); }
+  button.hamburger span:nth-of-type(2) { transform: translateY(0); }
+  button.hamburger span:nth-of-type(3) { transform: translateY(0.8rem); }
+  /* Click */
+  button.kruisje span:nth-of-type(1) { transform: translateY(0) rotate(45deg); background-color: var(--color-white);}
+  button.kruisje span:nth-of-type(2) { transform: scaleX(0);background-color: var(--color-white);}
+  button.kruisje span:nth-of-type(3) { transform: translateY(0) rotate(-45deg);background-color: var(--color-white);}
+
+  .menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100dvh;
+    width: var(--menu-breedte);
+    z-index: 95;                       /* onder de nav (101), boven de backdrop (90) */
+
+    background: var(--color-black);
+    color: var(--color-white);
+ 
+    overflow-y: auto;
+    transform: translateX(100%);       /* start rechts buiten beeld */
+    transition: transform 0.4s ease;
+
+    pointer-events: auto;
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: var(--spacing-l) var(--space-side);
+      display: grid;
+      gap: var(--spacing-s);
+    }
+    a {
+      font-family: var(--ff-titles);
+      font-variation-settings: var(--fv-titles);
+      font-size: var(--fs-footer-title);
+      text-transform: uppercase;
+    }
+    a:hover,
+    a[aria-current="page"] { text-decoration: underline; }
+}
+
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+
+  background: var(--color-backdrop);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+
+/*  -- PAGE (schuift opzij bij open menu) -- */
+.page {
+  transition: transform 0.4s ease;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* -------------------------------- */
+/*           FOOTER                 */
+/* -------------------------------- */
+.footer {
+  position: relative;
+  height: 70vh;
+  height: 70svh;
+  background: var(--color-black);
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-m) var(--space-side) var(--spacing-s);
+  box-sizing: border-box;
+}
+.footer p { margin: 0; }
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-m);
+}
+.footer-title {
+  font-family: var(--ff-text);
+  font-size: var(--fs-footer-title);
+  text-transform: uppercase;
+  line-height: var(--lh-snug);
+}
+.footer-nav { display: flex; gap: clamp(2rem, 8vw, 8rem); }
+.footer-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.footer-nav a {
+  font-family: var(--ff-text);
+  font-size: var(--fs-footer-nav);
+}
+.footer-nav a:hover { text-decoration: underline; }
+.footer-logo-slot {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+}
+/* logo in de footer op pagina's zonder schuivend logo */
+.footer-logo {
+  flex: 1;
+  min-width: 0;
+  object-fit: contain;
+  filter: invert(1);   /* zwart logo → wit */
+}
+.footer-bottom {
+  margin-top: var(--spacing-m);
+  padding-top: var(--spacing-s);
+  border-top: 1px solid var(--color-grey);
+  text-align: center;
+}
+.footer-bottom p { font-size: var(--fs-xs); }
+
+@media (width < 700px) {
+  .footer-top { flex-direction: column; }
+}

@@ -1,0 +1,894 @@
+/* -------------------------------- */
+/*           CASE HEADER            */
+/* -------------------------------- */
+/* Gebruikt alleen de variabelen uit :root in style.css */
+
+.case-header {
+  padding: var(--spacing-xl) var(--space-side) var(--spacing-l);
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+/* titel: "DE BOEKENZOEKER" */
+.case-header__title {
+  margin: 0 0 var(--spacing-m);
+  font-family: var(--ff-titles);
+  font-variation-settings: var(--fv-titles);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+  text-align: left;
+}
+
+/* kopjes naast elkaar */
+.case-header__meta {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 3fr;
+  gap: var(--spacing-s) var(--spacing-m);
+  margin: 0;
+}
+
+.case-header__item dt,
+.case-header__item dd {
+  margin: 0;
+  font-family: var(--ff-text);
+  font-size: var(--fs-small);
+}
+
+/* label: "[ CLIENT ]" */
+.case-header__item dt {
+  font-weight: 300;
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-xs);
+}
+.case-header__item dt::before { content: "[ "; }
+.case-header__item dt::after  { content: " ]"; }
+
+/* waarde: "Hogeschool van Amsterdam" */
+.case-header__item dd {
+  font-weight: 700;
+}
+
+/* tablet: 2 kolommen, services op een eigen regel */
+@media (width < 1000px) {
+  .case-header__meta { grid-template-columns: 1fr 1fr; }
+  .case-header__item:last-child { grid-column: 1 / -1; }
+}
+
+/* mobiel: kopjes onder elkaar */
+@media (width < 700px) {
+  .case-header__meta {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-m);
+  }
+}
+
+/* hero-afbeelding: volle breedte (trekt zich uit de zijpadding van .case-header) */
+.case-header__image {
+  display: block;
+  width: calc(100% + var(--space-side) * 2);
+  max-width: none;
+  margin: var(--spacing-l) calc(var(--space-side) * -1) calc(var(--spacing-l) * -1);
+  height: auto;
+  max-height: 80vh;
+  object-fit: cover;
+}
+
+
+/* -------------------------------- */
+/*     OVERVIEW (na de hero)        */
+/* -------------------------------- */
+/* Wordt gemaakt door script/case-header.js (overview + live in cases.js). */
+
+.case-overview {
+  padding: var(--spacing-xl) var(--space-side);
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+/* "[ OVERVIEW ]" */
+.case-overview__label {
+  margin: 0 0 var(--spacing-xs);
+  font-family: var(--ff-text);
+  font-size: var(--fs-small);
+  font-weight: 300;
+  text-transform: uppercase;
+  text-align: left;
+}
+.case-overview__label::before { content: "[ "; }
+.case-overview__label::after  { content: " ]"; }
+
+.case-overview__text {
+  max-width: 52ch;
+  margin: 0;
+  font-family: var(--ff-text);
+  font-size: var(--fs-lead);
+  font-weight: 700;
+  line-height: var(--lh-snug);
+  color: var(--color-black);
+}
+
+/* lees-effect: letters zijn grijs en worden zwart als je scrollt
+ * (case-header.js zet elke letter in een <span> en geeft .is-read) */
+.case-overview__text .word   { white-space: nowrap; }
+.case-overview__text .letter {
+  color: rgb(17 17 17 / 0.2);
+  transition: color 0.15s ease;
+}
+.case-overview__text .letter.is-read { color: var(--color-black); }
+
+@media (prefers-reduced-motion: reduce) {
+  .case-overview__text .letter { color: var(--color-black); transition: none; }
+}
+
+/* mobiel: overview-tekst kleiner, anders wordt het een hele lange zware kolom */
+@media (width < 700px) {
+  .case-overview__text { font-size: var(--fs-text-l); }
+  .case-overview__live { font-size: var(--fs-body); }
+}
+
+/* "Visit the live site  (↗)" */
+.case-overview__live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-s);
+  margin-top: var(--spacing-l);
+  font-family: var(--ff-text);
+  font-size: var(--fs-text-l);
+  font-weight: 700;
+  color: var(--color-black);
+  text-decoration: none;
+}
+
+.case-overview__arrow {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  background: var(--color-black);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.case-overview__arrow svg {
+  width: 50%;
+  height: 50%;
+  fill: none;
+  stroke: var(--color-white);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* hover: rondje wordt iets groter, pijl schiet schuin omhoog */
+.case-overview__live:hover .case-overview__arrow,
+.case-overview__live:focus-visible .case-overview__arrow { transform: scale(1.12); }
+.case-overview__live:hover .case-overview__arrow svg,
+.case-overview__live:focus-visible .case-overview__arrow svg { transform: translate(10%, -10%); }
+
+/* -------------------------------- */
+/*     DUO: twee afbeeldingen       */
+/* -------------------------------- */
+/* Wordt gemaakt door script/case-header.js (duo: [img1, img2] in cases.js). */
+
+.case-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-m);
+  padding: 0 var(--space-side) var(--spacing-xl);
+  background: var(--color-white);
+}
+.case-duo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+@media (width < 700px) {
+  .case-duo { grid-template-columns: 1fr; gap: var(--spacing-s); }
+}
+
+/* -------------------------------- */
+/*     GRID-BLOKJES (case-grid)     */
+/* -------------------------------- */
+/* Staat gewoon in de HTML van de case (zie bva.html).
+ * De kolommen passen zich aan op het aantal blokjes:
+ * elk blokje is minstens 14rem breed, past het niet meer → volgende rij. */
+
+.case-grid {
+  padding: 0 var(--space-side) var(--spacing-xl);
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+/* -------------------------------- */
+/*   CASE-TEXT: label + grote tekst */
+/* -------------------------------- */
+/* bijv. "[ PROBLEM ]" met een paar alinea's eronder (label = .case-grid__label),
+ * label boven een breed grijs blok met de tekst */
+.case-text {
+  padding: 0 var(--space-side) var(--spacing-xl);
+  background: var(--color-white);
+  color: var(--color-black);
+}
+.case-text__box {
+  padding: var(--spacing-l) var(--spacing-m);
+  background: var(--color-surface);
+}
+.case-text p {
+  max-width: none;                /* tekst loopt over de volle breedte van het blok */
+  margin: 0;
+  font-family: var(--ff-text);
+  font-size: var(--fs-text-l);
+  line-height: 1.25;
+  text-align: left;
+}
+.case-text p + p { margin-top: var(--spacing-m); }
+
+/* variant: grote titel in de titelfont, tekst in twee kolommen eronder */
+.case-text__title {
+  margin: 0 0 var(--spacing-l);
+  font-family: var(--ff-titles);
+  font-variation-settings: var(--fv-titles);
+  font-size: var(--fs-h2-work);
+  line-height: 1;
+  text-align: left;
+}
+.case-text__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: var(--spacing-m) var(--spacing-l);
+}
+.case-text__cols p + p { margin-top: 0; }   /* kolommen naast elkaar: geen extra ruimte boven */
+
+/* -------------------------------- */
+/*  CASE-PS: probleem + oplossing   */
+/* -------------------------------- */
+/* twee blokken naast elkaar: grijs = probleem, zwart = oplossing */
+.case-ps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  gap: var(--spacing-m);
+  padding: 0 var(--space-side) var(--spacing-xl);
+  background: var(--color-white);
+}
+.case-ps__item {
+  padding: var(--spacing-l) var(--spacing-m);
+  background: var(--color-surface);
+  color: var(--color-black);
+}
+.case-ps__item .case-grid__label { margin-bottom: var(--spacing-m); }
+.case-ps__item p {
+  margin: 0;
+  font-family: var(--ff-text);
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1.3;
+  text-align: left;
+}
+.case-ps__item--dark {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+.case-ps__item--dark .case-grid__label { color: var(--color-white); }
+
+/* -------------------------------- */
+/*   CASE-TECH: zwart blok, cijfers */
+/* -------------------------------- */
+.case-tech {
+  margin: 0 var(--space-side) var(--spacing-xl);
+  padding: var(--spacing-l) var(--spacing-m);
+  background: var(--color-black);
+  color: var(--color-white);
+}
+.case-tech .case-grid__label { color: var(--color-white); }
+/* blok zo breed als de rij cijfers; de intro neemt die breedte over */
+.case-tech__top {
+  width: fit-content;
+  max-width: 100%;
+}
+.case-tech__intro {
+  width: 0;
+  min-width: 100%;
+  margin: 0 0 var(--spacing-l);
+  font-family: var(--ff-text);
+  font-size: var(--fs-lead);
+  font-weight: 700;
+  line-height: var(--lh-snug);
+  text-align: left;
+}
+
+/* grote cijfers naast elkaar */
+.case-tech__stats {
+  display: flex;                    /* cijfers dicht naast elkaar, niet over de hele breedte verdeeld */
+  flex-wrap: wrap;
+  gap: var(--spacing-m) var(--spacing-l);
+  margin: 0 0 var(--spacing-l);
+  padding: 0;
+  list-style: none;
+  font-family: var(--ff-text);
+  font-size: var(--fs-small);
+}
+.case-tech__num {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  font-family: var(--ff-titles);
+  font-variation-settings: var(--fv-titles);
+  font-size: var(--fs-h3);
+  line-height: 1;
+}
+
+/* de punten in een raster */
+.case-tech__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: var(--spacing-m) var(--spacing-l);
+  margin: 0;
+  padding: var(--spacing-l) 0 0;
+  border-top: 1px solid rgb(255 255 255 / 0.3);   /* lijn over de volle breedte */
+  list-style: none;
+}
+.case-tech__grid h3 {
+  margin: 0 0 var(--spacing-xs);
+  font-family: var(--ff-text);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  text-align: left;
+  color: var(--color-white);
+}
+.case-tech__grid p {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  text-align: left;
+  color: rgb(255 255 255 / 0.8);
+}
+
+/* "[ CHALLENGE ]" */
+.case-grid__label {
+  margin: 0 0 var(--spacing-s);
+  font-family: var(--ff-text);
+  font-size: var(--fs-small);
+  font-weight: 300;
+  text-transform: uppercase;
+  text-align: left;
+}
+.case-grid__label::before { content: "[ "; }
+.case-grid__label::after  { content: " ]"; }
+
+.case-grid__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: var(--spacing-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-grid__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-s);
+  min-width: 0;
+  overflow-wrap: break-word;
+  padding: var(--spacing-l) var(--spacing-m);
+  background: var(--color-surface);
+  color: var(--color-black);
+  font-family: var(--ff-text);
+  font-size: var(--fs-text-l);
+  font-weight: 400;
+  line-height: var(--lh-snug);
+}
+.case-grid__item strong { font-weight: 700; }
+.case-grid__item p {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  line-height: 1.35;
+  text-align: left;
+}
+/* titel in het blokje: titelfont, hoofdletters */
+.case-grid__title {
+  margin: 0;
+  font-family: var(--ff-titles);
+  font-variation-settings: var(--fv-titles);
+  font-size: clamp(1.3rem, 1.7vw, 1.7rem);
+  font-weight: normal;
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+/* genummerde variant (bv. Solution): zwarte blokjes, [ 01 ] bovenaan,
+ * titel + tekst eronder. gebruik: class="case-grid case-grid--numbered" */
+.case-grid--numbered .case-grid__grid { counter-reset: blok; }
+.case-grid--numbered .case-grid__item {
+  counter-increment: blok;
+  background: var(--color-black);
+  color: var(--color-white);
+}
+.case-grid--numbered .case-grid__item::before {
+  content: "[ " counter(blok, decimal-leading-zero) " ]";
+  padding-bottom: var(--spacing-m);
+  font-size: var(--fs-small);
+  font-weight: 300;
+}
+.case-grid--numbered .case-grid__item p { color: var(--color-white); }
+
+/* mobiel: kleiner tussenruimte, blokjes niet extra hoog */
+@media (width < 700px) {
+  .case-grid__grid { gap: var(--spacing-s); }
+  .case-grid__item,
+  .case-grid--numbered .case-grid__item { min-height: 0; padding: var(--spacing-m) var(--spacing-s); }
+}
+
+/* -------------------------------- */
+/*  GROTE AFBEELDING                */
+/* -------------------------------- */
+/* Staat gewoon in de HTML van de case (zie bva.html). Volle breedte binnen de zijpadding. */
+
+.case-image {
+  padding: 0 var(--space-side) var(--spacing-xl);
+  background: var(--color-white);
+}
+.case-image img,
+.case-image video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 90vh;                      /* nooit hoger dan het scherm */
+  object-fit: cover;
+}
+/* variant: nooit bijsnijden. Past hij niet in het scherm, dan wordt hij kleiner (gecentreerd) */
+.case-image--full img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100svh - var(--spacing-l));
+  margin-inline: auto;
+  object-fit: contain;
+}
+.case-image--full { padding-inline: var(--spacing-s); }   /* kleinere zijmarges */
+
+/* video: precies schermhoog */
+.case-image video {
+  height: 100vh;
+  height: 100svh;                        /* mobiel: zonder de adresbalk */
+  max-height: none;
+}
+/* staand scherm (telefoon, tablet): een liggende video schermhoog maken snijdt bijna alles weg → eigen verhouding */
+@media (orientation: portrait) {
+  .case-image video { height: auto; }
+}
+
+/* -------------------------------- */
+/*  DETAIL: tekst + lijst + principe*/
+/* -------------------------------- */
+/* Staat gewoon in de HTML van de case (zie bva.html).
+ * Links: titel, intro en een uitgelicht ontwerpprincipe.
+ * Rechts: genummerde lijst met lijntjes ertussen. */
+
+.case-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-l);
+  align-items: start;
+  padding: 0 var(--space-side) var(--spacing-xl);
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.case-detail > * { min-width: 0; }
+
+.case-detail__title {
+  margin: 0 0 var(--spacing-m);
+  font-family: var(--ff-titles);
+  font-variation-settings: var(--fv-titles);
+  font-size: var(--fs-h3);
+  font-weight: normal;
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+/* nummer klein erboven, in labelstijl: <span class="case-detail__num">01</span> */
+.case-detail__num {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  font-family: var(--ff-text);
+  font-variation-settings: normal;
+  font-size: var(--fs-small);
+  font-weight: 300;
+}
+.case-detail__num::before { content: "[ "; }
+.case-detail__num::after  { content: " ]"; }
+
+.case-detail__intro > p {
+  max-width: 48ch;
+  margin: 0;
+  font-family: var(--ff-text);
+  font-size: var(--fs-text-l);
+  line-height: var(--lh-snug);
+  color: var(--color-black);
+}
+
+/* meerdere alinea's onder elkaar: beetje ruimte ertussen */
+.case-detail__intro > p + p { margin-top: var(--spacing-s); }
+
+/* uitgelicht ontwerpprincipe: grijs vlak met grote tekst */
+.case-detail__principle {
+  margin-top: var(--spacing-l);
+  padding: var(--spacing-m) var(--spacing-s);
+  background: var(--color-surface);
+}
+/* staat het principe bovenaan (geen titel/intro ervoor)? dan geen extra ruimte */
+.case-detail__principle:first-child {
+  margin-top: 0;
+}
+.case-detail__label {
+  margin: 0 0 var(--spacing-s);
+  font-family: var(--ff-text);
+  font-size: var(--fs-small);
+  font-weight: 300;
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+.case-detail__label::before { content: "[ "; }
+.case-detail__label::after  { content: " ]"; }
+.case-detail__quote {
+  margin: 0;
+  font-family: var(--ff-text);
+  font-size: var(--fs-text-l);
+  font-weight: 700;
+  line-height: var(--lh-snug);
+  color: var(--color-black);
+}
+
+/* lijst: genummerd, met dunne lijntjes */
+.case-detail__list {
+  counter-reset: detail;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-grey);
+}
+.case-detail__list li {
+  counter-increment: detail;
+  display: grid;
+  grid-template-columns: 3em 1fr;
+  padding: var(--spacing-xs) 0;
+  border-bottom: 1px solid var(--color-grey);
+  font-family: var(--ff-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-snug);
+  transition: padding-left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.case-detail__list li::before {
+  content: counter(detail, decimal-leading-zero);
+  font-size: var(--fs-small);
+  font-weight: 300;
+  line-height: 1.6;
+}
+/* hover: regel schuift een stukje op */
+@media (hover: hover) {
+  .case-detail__list li:hover { padding-left: var(--spacing-xs); }
+}
+
+/* desktop met titel: titel over de linkerkolom, lijst begint op hoogte van de alinea */
+@media (width >= 1000px) {
+  .case-detail:has(.case-detail__title) {
+    row-gap: 0;
+    grid-template-rows: auto auto 1fr;
+  }
+  .case-detail:has(.case-detail__title) .case-detail__intro { display: contents; }
+  .case-detail:has(.case-detail__title) .case-detail__intro > * { grid-column: 1; }
+  .case-detail:has(.case-detail__title) .case-detail__title { grid-column: 1 / -1; }
+  .case-detail:has(.case-detail__title) .case-detail__list {
+    grid-column: 2;
+    grid-row: 2 / -1;
+  }
+}
+
+/* mobiel: lijst onder de tekst */
+@media (width < 1000px) {
+  .case-detail { grid-template-columns: 1fr; }
+}
+
+/* -------------------------------- */
+/*  AFBEELDING + TEKST naast elkaar */
+/* -------------------------------- */
+/* Staat gewoon in de HTML van de case (zie bva.html).
+ * Afbeelding links (2/3), tekst rechts (1/3). De afbeelding krijgt
+ * een bijschrift met nummer, net als .case-image (case-captions.js). */
+
+.case-split {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-m);
+  align-items: start;
+  padding: 0 var(--space-side) var(--spacing-xl);
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+/* de afbeelding binnen de split heeft zelf geen extra padding */
+.case-split .case-image {
+  padding: 0;
+}
+
+.case-split__text {
+  padding-top: var(--spacing-m);
+}
+
+.case-split__title,
+.case-split__text p {
+  margin: 0;
+  font-family: var(--ff-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-snug);
+  color: var(--color-black);
+  text-align: left;
+}
+.case-split__title { font-weight: 700; margin-bottom: var(--spacing-s); }
+
+/* lijst onder de tekst (zelfde lijst als bij .case-detail) */
+.case-split .case-detail__list {
+  margin-top: var(--spacing-l);
+}
+
+/* tablet en mobiel: tekst onder de afbeelding (1/3 kolom wordt anders te smal) */
+@media (width < 1000px) {
+  .case-split { grid-template-columns: 1fr; }
+  .case-split__text { padding-top: 0; }
+}
+
+/* -------------------------------- */
+/*     BIJSCHRIFT: [01 alt-tekst]   */
+/* -------------------------------- */
+/* Wordt gemaakt door script/case-captions.js onder .case-image. */
+
+.case-figure {
+  margin: 0;
+}
+.case-caption {
+  margin-top: var(--spacing-xs);
+  font-family: var(--ff-text);
+  font-size: var(--fs-small);
+  color: var(--color-black);
+  text-align: center;
+}
+
+/* -------------------------------- */
+/*     CASE-FOOTER (case-end)       */
+/* -------------------------------- */
+/* Titel, klant, jaar en skills van de case, boven "meer projecten".
+ * Wordt gemaakt door script/case-more.js. */
+
+.case-end {
+  margin: 0 var(--space-side);
+  padding: var(--spacing-xl) 0;
+  border-top: 1px solid var(--color-grey);
+  background: var(--color-white);
+  color: var(--color-black);
+  text-align: center;
+}
+
+.case-end__title {
+  margin: 0 0 var(--spacing-xs);
+  font-family: var(--ff-titles);
+  font-variation-settings: var(--fv-titles);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.case-end__client,
+.case-end__year {
+  margin: 0;
+  font-family: var(--ff-text);
+  font-size: var(--fs-small);
+  text-align: center;
+}
+.case-end__client { font-weight: 700; }
+.case-end__year   { font-weight: 300; margin-top: 0.2em; }
+
+.case-end__skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  max-width: 40rem;
+  margin: var(--spacing-m) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* -------------------------------- */
+/*     MEER PROJECTEN (case-more)   */
+/* -------------------------------- */
+/* Wordt gemaakt door script/case-more.js.
+ * --d per kaart: 0 = midden (hoogst), 1 = buitenkant (laagst) */
+
+.case-more {
+  --more-h: clamp(12rem, 26vw, 24rem);  /* hoogte van de middelste kaart */
+  --more-ease: cubic-bezier(0.34, 1.4, 0.64, 1); /* zachte veer */
+  --more-sink: 3rem;                     /* zo ver lopen de kaarten onder de rand door */
+  padding: var(--spacing-xl) var(--space-side) 0;
+  background: var(--color-white);
+  overflow: hidden;                      /* onderkant van de kaarten valt weg */
+}
+
+.case-more__row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-more__row li {
+  position: relative;
+  flex: calc(1.5 - var(--d) * 0.5) 1 0;  /* vult samen de hele breedte; midden iets breder */
+  min-width: 0;
+  height: calc(var(--more-h) * (1 - var(--d) * 0.4) + var(--more-sink));
+  margin-bottom: calc(var(--more-sink) * -1); /* onderkant valt weg, ook als hij omhoog gaat */
+  z-index: calc(10 - var(--d) * 5);      /* midden ligt bovenop */
+  transition:
+    transform 0.7s var(--more-ease),
+    flex-grow 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.case-more__row a {
+  display: block;
+  height: 100%;
+}
+
+/* titel boven de kaart, verschijnt bij hover */
+.case-more__title {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: var(--spacing-xs);
+  padding: 0.15em 0.8em;
+  border-radius: 999px;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-family: var(--ff-text);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 0.5rem);
+  transition: opacity 0.3s ease, transform 0.5s var(--more-ease);
+  pointer-events: none;
+}
+
+.case-more__row img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.4rem 0.4rem 0 0;
+  box-shadow: 0 -0.5rem 2rem rgb(17 17 17 / 0.08);
+  transition: box-shadow 0.7s ease;
+}
+
+@media (hover: hover) {
+  /* alleen de kaart waar je op staat: omhoog en breder,
+   * de andere kaarten worden vanzelf smaller in de overgebleven ruimte */
+  .case-more__row li:hover {
+    flex-grow: 2.5;
+    transform: translateY(-1.5rem);
+    z-index: 20;
+  }
+  .case-more__row li:hover img {
+    box-shadow: 0 -1rem 3rem rgb(17 17 17 / 0.2);
+  }
+  .case-more__row li:hover .case-more__title {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* focus met toetsenbord: zelfde als hover */
+.case-more__row li:focus-within {
+  transform: translateY(-1.5rem);
+  z-index: 20;
+}
+.case-more__row li:focus-within .case-more__title {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-more__row li,
+  .case-more__title { transition: none; }
+}
+
+
+/* -------------------------------- */
+/*    SCROLL-VOORTGANG (rechts)     */
+/* -------------------------------- */
+/* Wordt gemaakt door script/case-progress.js, die --p zet (0 = boven, 1 = onder).
+ * Wit + mix-blend-mode: difference → donker op wit, licht op zwart (net als het logo). */
+
+.case-progress {
+  --p: 0;
+  --dot: 2.4rem;                         /* maat van de ring */
+  position: fixed;
+  top: 50%;
+  right: var(--space-side);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--dot);
+  height: 60vh;
+  transform: translateY(-50%);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+/* lijn boven en onder het bolletje: samen vullen ze de ruimte */
+.case-progress__line {
+  width: 1px;
+  min-height: 0;
+  background: rgb(255 255 255 / 0.3);
+}
+.case-progress__line:first-child { flex: var(--p) 1 0; }
+.case-progress__line:last-child  { flex: calc(1 - var(--p)) 1 0; }
+
+/* ring met bolletje, met wat ruimte tot de lijn */
+.case-progress__dot {
+  flex: none;
+  position: relative;
+  width: var(--dot);
+  height: var(--dot);
+  margin: var(--spacing-xs) 0;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 50%;
+}
+.case-progress__dot::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: var(--color-white);
+  transform: translate(-50%, -50%);
+}
+
+/* tablet en mobiel: geen ruimte naast de tekst → verbergen (anders loopt hij over de tekst heen) */
+@media (width < 1000px) {
+  .case-progress { display: none; }
+}
+
+
+/* -------------------------------- */
+/*     MOBIEL: minder witruimte     */
+/* -------------------------------- */
+/* Ruimte tussen de secties van een case = --spacing-xl (onderkant van elke sectie).
+ * Hier kleiner gezet dan op de rest van de site. Alleen binnen <main> van de case,
+ * dus menu en footer blijven gelijk. Meer/minder ruimte? Pas deze waarden aan. */
+main { --spacing-xl: 4rem; }
+
+/* nieuwe blokken op een telefoon */
+@media (width < 700px) {
+  /* cijfers in 2 x 2 i.p.v. elk op een eigen regel */
+  .case-tech__top { width: auto; }
+  .case-tech__intro { width: auto; min-width: 0; }
+  .case-tech__stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-m); }
+  /* grote titel ("Wat eten we vanavond?") iets kleiner */
+  .case-text__title { font-size: var(--fs-h3); }
+  /* minder binnenruimte in de blokken */
+  .case-text__box, .case-ps__item, .case-tech { padding: var(--spacing-m) var(--spacing-s); }
+  .case-text p, .case-ps__item p { font-size: var(--fs-body); }
+}
+
+/* telefoon: nog iets minder */
+@media (width < 700px) {
+  main {
+    --spacing-xl: 3rem;
+    --spacing-l: 2.5rem;
+  }
+}
