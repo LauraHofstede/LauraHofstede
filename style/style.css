@@ -402,12 +402,12 @@ header button {
   height: 100svh;
   overflow: hidden;
   display: flex;
-  align-items: flex-end;
+  align-items: center;         /* rij in het midden van het beeld */
 }
 .h-track {
-  --img-h: 80vh;
-  --img-w: 52vh;
-  --info-h: 11rem;
+  --info-h: 9rem;              /* ruimte voor de tekst onder de afbeelding */
+  --img-h: min(70vh, calc(100svh - var(--info-h) - 6rem));
+  --img-w: calc(var(--img-h) * 0.65);
 
   display: flex;
   gap: 2rem;
@@ -421,6 +421,7 @@ header button {
   li {
     position: relative;
     flex: 0 0 auto;
+    padding-bottom: var(--info-h);   /* tekst hoort bij het kaartje → rij staat echt in het midden */
     cursor: pointer;
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -437,7 +438,8 @@ header button {
 .h-track li.h-title {
   position: absolute;
   left: calc(50vw - var(--img-w) / 2 - 2rem);   /* = begin eerste afbeelding min de gap */
-  bottom: 0;
+  bottom: var(--info-h);                         /* = onderkant van de afbeelding */
+  padding-bottom: 0;
   transform: translateX(-100%);
   cursor: default;
   pointer-events: none;
@@ -453,17 +455,15 @@ header button {
   }
 }
 
-/* info: onder de afbeelding, verschijnt bij hover (alleen met muis) */
+/* info: onder de afbeelding, altijd zichtbaar */
 .h-track li .info {
   position: absolute;
-  top: 100%;
+  bottom: 0;                   /* in de ruimte (padding) onder de afbeelding */
   left: 0;
   width: 100%;
   height: var(--info-h);
   padding-top: 1rem;
   box-sizing: border-box;
-  opacity: 0;
-  transition: opacity 0.4s ease;
 }
 /* link rond afbeelding + info (gemaakt door work-list.js) */
 .h-track li > a { display: block; }
@@ -472,8 +472,7 @@ header button {
 .h-track li .info p  { margin: 0 0 .5rem; font-size: var(--fs-small); }
 
 @media (hover: hover) {
-  .h-track li:hover { transform: translateY(calc(-1 * var(--info-h))); }
-  .h-track li:hover .info { opacity: 1; transition-delay: 0.15s; }
+  .h-track li:not(.h-title):hover { transform: translateY(-1.25rem); }   /* klein stukje omhoog */
 }
 
 
@@ -486,6 +485,7 @@ header button {
 
     li {
       display: flex; flex-direction: column;
+      padding-bottom: 0;
     
       img { aspect-ratio: 4 / 5; }
       .info { position: static; height: auto; opacity: 1; padding-top: .75rem; }
