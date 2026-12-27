@@ -65,7 +65,7 @@ const CASES = {
     // homepage + more projects (vierkant/staand, zelfde formaat als de andere cases)
     image: 'img/case/nomnom/cover.webp',
     description: 'Een app die je weekmenu omzet in een boodschappenlijst en laat zien waar je het goedkoopst uit bent.',
-    tags: ['UX/UI Design, Development'],
+    tags: ['UX/UI Design', 'Development'],
   },
 
   cmd: {
